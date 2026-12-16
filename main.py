@@ -35,9 +35,10 @@ def main():
         print("\n--- Expense Tracker ---")
         print("1. Add Expense")
         print("2. View Expenses")
-        print("3. Exit")
+        print("3. View Summary")
+        print("4. Exit")
 
-        choice = input("Enter your choice (1-3): ").strip()
+        choice = input("Enter your choice (1-4): ").strip()
         if choice == '1':
             try: 
                 amount = float(input("Enter expense amount: "))
@@ -46,6 +47,8 @@ def main():
                 continue
             if amount > 0:
                 category = input("Enter expense category: ").strip()
+                if category == "" :
+                    category = "Miscellaneous"
                 expense_date = input("Enter expense date (YYYY-MM-DD): ").strip()
                 if expense_date == "" :
                     expense_date = date.today().isoformat()
@@ -63,6 +66,21 @@ def main():
                     print(f"{index}. Rs{item['amount']:.2f} | {item['category']} | {item['date']}")
 
         elif choice == '3':
+            if not expenses:
+                print("No expenses recorded yet.")
+            else:
+                grand_total = 0.0
+                category_total = {}
+                for item in expenses:
+                    grand_total += item['amount']
+                    cat = item['category'].title()
+                    category_total[cat] = category_total.get(cat, 0.0) + item['amount']
+
+                for category, total in category_total.items():
+                    print(f"{category}: Rs{total:.2f}")
+                print(f"Grand total: {grand_total:.2f}")
+
+        elif choice == '4':
             print("Exiting program.....")
             break
 
